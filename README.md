@@ -1,7 +1,5 @@
 # Topical-Map-Tree-of-Clients-Connectioninc-
 
-Topical map trees for 66 Connection Inc clients. Each client has its own folder with an `index.html`, published live on GitHub Pages.
-
 | # | Client Name | Website Address | Location | Topical Map Tree (Live) |
 |---|---|---|---|---|
 | 1 | Adam Charney | [chesapeakebaymortgage.com](https://www.chesapeakebaymortgage.com) | Cape Charles, VA | [View tree](https://younus-22.github.io/Topical-Map-Tree-of-Clients-Connectioninc-/adam-charney/) |
