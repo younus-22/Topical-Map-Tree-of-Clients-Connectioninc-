@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Topical Map – McCabe Team</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1d2330;--muted:#5d6676;--line:#c9ced8;--g:#1f9d55;--y:#e0a800;--r:#d64545;--core:#eef3ff;--outer:#f3f1ec;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#stage{position:fixed;inset:0;overflow:scroll;-webkit-overflow-scrolling:touch;scrollbar-width:auto}
+#stage::-webkit-scrollbar{width:14px;height:14px}#stage::-webkit-scrollbar-thumb{background:#aab2c0;border-radius:7px;border:3px solid var(--bg)}#stage::-webkit-scrollbar-track{background:#e8ebf0}
+svg{display:block}
+.legend{position:fixed;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;max-width:min(330px,calc(100vw - 24px));box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.legend b{font-size:12px}
+.legend .row{display:flex;gap:8px;align-items:flex-start;margin:3px 0}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;margin-top:3px}
+.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;min-height:32px}
+.btns button:hover{background:#f0f2f6}
+.legend .tot{color:var(--muted);margin-top:4px}
+.node rect.card{fill:var(--card);stroke:var(--line);stroke-width:1}
+.node.core rect.band{fill:#3b6fd8}
+.node.outer rect.band{fill:#a58b5a}
+.node text{font-size:10px;fill:var(--ink)}
+.node text.slug{font-weight:700;font-size:10.5px}
+.node text.lbl{fill:var(--muted)}
+.node text.kw{font-style:italic;fill:#2e4a8a}
+.node text.now{fill:#8a5a00;font-size:9px}
+.node .tog{font-size:12px;font-weight:700;fill:#fff}
+.node{cursor:pointer}
+path.link{fill:none;stroke:#b5bcc8;stroke-width:1.2}
+@media (max-width:600px){.legend{font-size:11px;padding:8px 10px}.legend .hide-sm{display:none}}
+</style>
+</head>
+<body>
+<h1 class="vh">Topical map for McCabe Team (Patrick McCabe)</h1>
+<div class="legend" role="region" aria-label="Legend">
+  <b>Status vs current site</b>
+  <div class="row"><span class="dot" style="background:var(--g)"></span><span><b>Green</b> = covered: right URL, right keyword, full page</span></div>
+  <div class="row"><span class="dot" style="background:var(--y)"></span><span><b>Yellow</b> = partial: wrong URL, thin, section of another page, off-keyword title/H1, or blog-only</span></div>
+  <div class="row"><span class="dot" style="background:var(--r)"></span><span><b>Red</b> = missing</span></div>
+  <div class="tot" id="tot"></div>
+  <div class="tot hide-sm">Blue band = core (money) pages · Tan band = outer (support) pages · Click a card to open/close its branch · Use the vertical and horizontal scroll bars to move around.</div>
+  <div class="btns"><button id="exp">Expand all</button><button id="col">Collapse all</button><button id="fit">Back to start</button></div>
+</div>
+<div id="stage"><svg id="svg" aria-label="Topical map tree"><g id="vp"><g id="links"></g><g id="nodes"></g></g></svg></div>
+<script>
+const DATA = {"meta":{"name":"McCabe Team (Patrick McCabe)","short":"McCabe Team","counts":{"G":0,"Y":2,"R":33},"total":35},"tree":{"slug":"/","title":"Realtor in Helendale, CA | McCabe Team","h1":"Realtor in Helendale, CA","kw":"realtor helendale ca","status":"Y","now":"","note":"Home title/H1 ('McCabe Team | Real Estate & Mortgage') miss 'realtor helendale ca'.","section":"core","c":[{"slug":"/sell/","title":"Sell Your Home in Helendale in Helendale, CA | McCabe Team","h1":"Sell Your Home in Helendale in Helendale, CA","kw":"sell my house helendale ca","status":"Y","now":"","note":"Thin (~163 words).","section":"core","c":[{"slug":"/sell/low-commission/","title":"Low Commission / Discount Listing | McCabe Team","h1":"Low Commission / Discount Listing","kw":"1% listing fee realtor helendale","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/sell/home-value/","title":"What's My Home Worth? in Helendale, CA | McCabe Team","h1":"What's My Home Worth? in Helendale, CA","kw":"home value helendale ca","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/sell/selling-process/","title":"Home Selling Process in California | McCabe Team","h1":"Home Selling Process in California","kw":"how to sell a house california","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/sell/staging-marketing/","title":"Staging, Photos & Marketing in Helendale, CA | McCabe Team","h1":"Staging, Photos & Marketing in Helendale, CA","kw":"home staging helendale ca","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/sell/cash-offer/","title":"Cash Offer vs Listing in Helendale, CA | McCabe Team","h1":"Cash Offer vs Listing in Helendale, CA","kw":"cash offer for house helendale ca","status":"R","now":"","note":"","section":"core","c":[]}]},{"slug":"/buy/","title":"Buy a Home in Helendale in Helendale, CA | McCabe Team","h1":"Buy a Home in Helendale in Helendale, CA","kw":"homes for sale helendale ca","status":"R","now":"","note":"","section":"core","c":[{"slug":"/buy/first-time-buyers/","title":"First-Time Home Buyers in Helendale, CA | McCabe Team","h1":"First-Time Home Buyers in Helendale, CA","kw":"first time home buyer helendale ca","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/buy/buying-process/","title":"Home Buying Process in California | McCabe Team","h1":"Home Buying Process in California","kw":"home buying process california","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/buy/new-construction/","title":"New Construction Homes in Helendale, CA | McCabe Team","h1":"New Construction Homes in Helendale, CA","kw":"new construction homes helendale ca","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/buy/luxury-homes/","title":"Luxury Homes in Helendale, CA | McCabe Team","h1":"Luxury Homes in Helendale, CA","kw":"luxury homes helendale ca","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/buy/land-acreage/","title":"Land & Acreage in Helendale, CA | McCabe Team","h1":"Land & Acreage in Helendale, CA","kw":"land for sale helendale ca","status":"R","now":"","note":"","section":"core","c":[]}]},{"slug":"/listings/","title":"Featured Listings | McCabe Team","h1":"Featured Listings","kw":"mccabe team listings","status":"R","now":"","note":"","section":"core","c":[{"slug":"/listings/search/","title":"Search All Homes in Helendale, CA | McCabe Team","h1":"Search All Homes in Helendale, CA","kw":"mls search helendale ca","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/listings/sold/","title":"Recently Sold in Helendale, CA | McCabe Team","h1":"Recently Sold in Helendale, CA","kw":"recently sold homes helendale ca","status":"R","now":"","note":"","section":"core","c":[]}]},{"slug":"/locations/","title":"Neighborhoods Near Helendale | McCabe Team","h1":"Neighborhoods Near Helendale","kw":"realtor near me","status":"R","now":"","note":"","section":"core","c":[{"slug":"/locations/bryman-ca/","title":"Realtor in Bryman, CA | McCabe Team","h1":"Realtor in Bryman, CA","kw":"realtor bryman ca","status":"R","now":"","note":"4.9 mi from office (Wikidata).","section":"core","c":[]}]},{"slug":"/communities/","title":"Communities We Serve in California | McCabe Team","h1":"Communities We Serve in California","kw":"realtor california communities","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/about/","title":"About McCabe Team | McCabe Team","h1":"About McCabe Team","kw":"about mccabe team","status":"R","now":"","note":"","section":"core","c":[{"slug":"/about/team/","title":"Meet the Team | McCabe Team","h1":"Meet the Team","kw":"mccabe team team","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/reviews/","title":"Client Reviews | McCabe Team","h1":"Client Reviews","kw":"mccabe team reviews","status":"R","now":"","note":"","section":"core","c":[]},{"slug":"/contact/","title":"Contact | McCabe Team","h1":"Contact","kw":"contact mccabe team","status":"R","now":"","note":"","section":"core","c":[]}]},{"slug":"/resources/","title":"Buyer & Seller Resources | McCabe Team","h1":"Buyer & Seller Resources","kw":"real estate resources helendale ca","status":"R","now":"","note":"","section":"outer","c":[{"slug":"/market-report/","title":"Helendale Market Report | McCabe Team","h1":"Helendale Market Report","kw":"helendale ca housing market","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/faq/","title":"Real Estate FAQ | McCabe Team","h1":"Real Estate FAQ","kw":"real estate questions","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/preferred-lenders/","title":"Preferred Lenders | McCabe Team","h1":"Preferred Lenders","kw":"mortgage lender helendale ca","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/relocation/","title":"Relocating to Helendale | McCabe Team","h1":"Relocating to Helendale","kw":"moving to helendale ca","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/calculators/","title":"Mortgage & Net Proceeds Calculators | McCabe Team","h1":"Mortgage & Net Proceeds Calculators","kw":"net proceeds calculator","status":"R","now":"","note":"","section":"outer","c":[]}]},{"slug":"/blog/","title":"Real Estate Blog | McCabe Team","h1":"Real Estate Blog","kw":"helendale ca real estate blog","status":"R","now":"","note":"","section":"outer","c":[{"slug":"/blog/realtor-commission-explained/","title":"Realtor Commission Explained | McCabe Team","h1":"Realtor Commission Explained","kw":"realtor commission california","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/blog/prepare-home-for-sale/","title":"Preparing Your Home for Sale | McCabe Team","h1":"Preparing Your Home for Sale","kw":"prepare home for sale","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/blog/cost-of-selling/","title":"Cost of Selling a Home | McCabe Team","h1":"Cost of Selling a Home","kw":"cost to sell a house california","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/blog/best-time-to-sell/","title":"Best Time to Sell | McCabe Team","h1":"Best Time to Sell","kw":"best time to sell a house","status":"R","now":"","note":"","section":"outer","c":[]},{"slug":"/blog/hoa-guide/","title":"HOA Guide | McCabe Team","h1":"HOA Guide","kw":"hoa helendale ca","status":"R","now":"","note":"","section":"outer","c":[]}]}]}};
+const W=290,H=74,GX=70,GY=12;
+const C={G:'#1f9d55',Y:'#e0a800',R:'#d64545'};
+let idc=0;(function prep(n,d){n._id=idc++;n._d=d;n._open=d<1;(n.c||[]).forEach(k=>prep(k,d+1));})(DATA.tree,0);
+const t=DATA.meta.counts;document.getElementById('tot').textContent=`Green ${t.G} · Yellow ${t.Y} · Red ${t.R} · ${DATA.meta.total} pages`;
+const svg=document.getElementById('svg'),vp=document.getElementById('vp'),gL=document.getElementById('links'),gN=document.getElementById('nodes');
+const NS='http://www.w3.org/2000/svg';
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function cut(s,n){return s.length>n?s.slice(0,n-1)+'…':s;}
+let row=0;
+function layout(n){n._x=n._d*(W+GX);const kids=n._open?(n.c||[]):[];if(!kids.length){n._y=row*(H+GY);row++;}else{kids.forEach(layout);n._y=(kids[0]._y+kids[kids.length-1]._y)/2;}}
+function render(){row=0;layout(DATA.tree);gL.innerHTML='';gN.innerHTML='';(function draw(n){const kids=n._open?(n.c||[]):[];
+ kids.forEach(k=>{const x1=n._x+W,y1=n._y+H/2,x2=k._x,y2=k._y+H/2,mx=(x1+x2)/2;el('path',{class:'link',d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`},gL);draw(k);});
+ const g=el('g',{class:'node '+n.section,transform:`translate(${n._x},${n._y})`},gN);
+ const tip=el('title',{},g);tip.textContent=[n.slug,'Title: '+n.title,'H1: '+n.h1,'Keyword: '+n.kw,'Status: '+({G:'Green',Y:'Yellow',R:'Red'}[n.status]),n.now?'Now at: '+n.now:'',n.note?'Note: '+n.note:'','Search volume / KD: n/a'].filter(Boolean).join('\n');
+ el('rect',{class:'card',width:W,height:H,rx:7},g);el('rect',{class:'band',width:5,height:H,rx:2},g);
+ el('circle',{cx:W-12,cy:12,r:6,fill:C[n.status]},g);
+ const lines=[['slug',cut(n.slug,44)],['lbl','T: '+cut(n.title,52)],['lbl','H1: '+cut(n.h1,50)],['kw','KW: '+cut(n.kw,48)]];
+ if(n.now)lines.push(['now','now: '+cut(n.now,50)]);
+ lines.forEach((l,i)=>{const tx=el('text',{x:12,y:14+i*13.5,class:l[0]},g);tx.textContent=l[1];});
+ if((n.c||[]).length){el('circle',{cx:W,cy:H/2,r:9,fill:n._open?'#5d6676':'#3b6fd8'},g);const s=el('text',{x:W,y:H/2+4,'text-anchor':'middle',class:'tog'},g);s.textContent=n._open?'−':(n.c.length>99?'99+':'+'+n.c.length);if(!n._open)s.setAttribute('style','font-size:8px');}
+ g.addEventListener('click',e=>{if(moved)return;if((n.c||[]).length){n._open=!n._open;render();}});
+})(DATA.tree);}
+function setAll(v){(function f(n){n._open=v||n._d===0;(n.c||[]).forEach(f);})(DATA.tree);render();home();}
+document.getElementById('exp').onclick=()=>setAll(true);
+document.getElementById('col').onclick=()=>setAll(false);
+document.getElementById('fit').onclick=()=>home();
+const moved=false,stage=document.getElementById('stage'),leg=document.querySelector('.legend');
+function size(){const r=leg.getBoundingClientRect(),sm=window.innerWidth<700;const L=sm?16:r.right+24,T=sm?r.bottom+16:20;const b=gN.getBBox();vp.setAttribute('transform',`translate(${L-b.x},${T-b.y})`);svg.setAttribute('width',Math.ceil(b.width+L+40));svg.setAttribute('height',Math.ceil(b.height+T+40));svg._T=T;}
+const _render=render;render=function(){_render();size();};
+function home(){stage.scrollLeft=0;const y=DATA.tree._y+svg._T-gN.getBBox().y;stage.scrollTop=Math.max(0,y-stage.clientHeight/2+H/2);}
+render();home();window.addEventListener('resize',()=>{size();});
+</script>
+</body>
+</html>
